@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Envelope",
+  "description": "The fields every event has, chat or control.",
+  "type": "object",
+  "required": ["version", "type", "timestamp", "server"],
+  "properties": {
+    "version": {
+      "description": "The schema version. It changes only for breaking changes; see the README.",
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "description": "The event type. Core types, which more than one platform emits, aren't namespaced. Types that one platform or service owns are namespaced by it, such as minecraft:advancement. Also a stream entry field.",
+      "type": "string",
+      "pattern": "^[a-z_]+(:[a-z_]+)*$"
+    },
+    "timestamp": {
+      "description": "When the event occurred. Also a stream entry field.",
+      "$ref": "defs.json#/$defs/timestamp"
+    },
+    "server": { "$ref": "server.json" },
+    "in_reply_to": {
+      "description": "The stream entry ID of the event that triggered this one, such as the message that invoked a command. Also a stream entry field.",
+      "$ref": "defs.json#/$defs/stream_entry_id"
+    }
+  }
+}

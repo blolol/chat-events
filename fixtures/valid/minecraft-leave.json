@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "type": "leave",
+  "timestamp": "2026-11-18T03:10:02Z",
+  "server": {
+    "platform": "minecraft",
+    "name": "Perkpack 4",
+    "address": "mc.blolol.com",
+    "version": "1.21"
+  },
+  "channel": {
+    "name": "global"
+  },
+  "user": {
+    "name": "timfromnz",
+    "uuid": "dcec485b-8b47-418e-90bf-feec9689938c"
+  },
+  "content": "timfromnz left the game",
+  "leave": {
+    "reason": "quit"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Representations",
+  "description": "Platform-specific versions of a chat event, keyed by platform. A relay prefers its platform's representation over formatted and content, and skips the event when it's false.",
+  "$comment": "Each platform's schema applies through if/then, rather than properties, so generated types make this a map and leave out platforms the event doesn't have.",
+  "type": "object",
+  "propertyNames": { "$ref": "defs.json#/$defs/chat_platform" },
+  "additionalProperties": {
+    "description": "A platform's representation, or false to skip that platform."
+  },
+  "allOf": [
+    {
+      "if": { "required": ["irc"] },
+      "then": { "properties": { "irc": { "$ref": "#/$defs/irc" } } }
+    },
+    {
+      "if": { "required": ["discord"] },
+      "then": { "properties": { "discord": { "$ref": "#/$defs/discord" } } }
+    },
+    {
+      "if": { "required": ["minecraft"] },
+      "then": { "properties": { "minecraft": { "$ref": "#/$defs/minecraft" } } }
+    }
+  ],
+  "$defs": {
+    "irc": {
+      "if": { "const": false },
+      "else": { "$ref": "platforms/irc.json#/$defs/representation" }
+    },
+    "discord": {
+      "if": { "const": false },
+      "else": { "$ref": "platforms/discord.json#/$defs/representation" }
+    },
+    "minecraft": {
+      "if": { "const": false },
+      "else": { "$ref": "platforms/minecraft.json#/$defs/representation" }
+    }
+  }
+}

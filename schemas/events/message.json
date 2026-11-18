@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "message",
+  "description": "A chat message, from a user on a chat platform or from a service such as Wheaties.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "properties": {
+    "type": { "const": "message" },
+    "message_id": {
+      "description": "The platform's ID for this message, such as a Discord message ID or an IRC msgid, when it has one.",
+      "type": "string",
+      "minLength": 1
+    },
+    "attachments": {
+      "description": "Files attached to the message. Their URLs are also in content, so platforms without attachments still show them.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "title": "Attachment",
+        "type": "object",
+        "required": ["url"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "filename": { "type": "string", "minLength": 1 },
+          "content_type": { "type": "string", "minLength": 1 },
+          "size": {
+            "description": "The file's size in bytes.",
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "reply": {
+      "title": "Reply",
+      "description": "The message this one replies to on the same platform, such as a Discord message reference or an IRC +draft/reply tag.",
+      "type": "object",
+      "required": ["message_id"],
+      "properties": {
+        "message_id": {
+          "description": "The platform's ID for the message being replied to.",
+          "type": "string",
+          "minLength": 1
+        },
+        "user": {
+          "description": "Who sent the message being replied to, when the platform says.",
+          "$ref": "../user.json"
+        },
+        "content": {
+          "description": "Plain text of the message being replied to, when the platform includes it.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

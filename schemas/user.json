@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "User",
+  "description": "Who caused an event, identified only by platform identity. Relays never resolve it to a Blolol.com user; the dispatcher does.",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "name": {
+      "description": "The user's name or nick as the platform shows it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "description": "Discord: the user ID.",
+      "type": "string"
+    },
+    "uuid": {
+      "description": "Minecraft: the player's UUID.",
+      "$ref": "defs.json#/$defs/uuid"
+    },
+    "host": {
+      "description": "IRC: the user's host.",
+      "type": "string"
+    },
+    "user": {
+      "description": "IRC: the user's ident.",
+      "type": "string"
+    },
+    "realname": {
+      "description": "IRC: the user's real name.",
+      "type": "string"
+    },
+    "authname": {
+      "description": "IRC: the account the user is logged in to, which is their Blolol.com username. Absent when they aren't logged in.",
+      "type": "string"
+    }
+  }
+}

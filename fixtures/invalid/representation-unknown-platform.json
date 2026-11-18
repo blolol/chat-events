@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2024-11-29T12:51:55Z",
+  "server": {
+    "platform": "relay",
+    "name": "prd-relay-6f9c8d7b5-x2kqp"
+  },
+  "channel": {
+    "name": "#perkele"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Wheaties"
+  },
+  "content": "Hello world!",
+  "representations": {
+    "irc": {
+      "type": "message",
+      "nick": "Wheaties/Greeter",
+      "content": "\u0002Hello\u0002 Tim!"
+    },
+    "discord": {
+      "username": "Bold Bot",
+      "avatar_url": "https://example.com/boldbot.png",
+      "content": "**Hello** <@714196249481576518>!"
+    },
+    "minecraft": [
+      {
+        "text": "Hello ",
+        "bold": true
+      },
+      {
+        "text": "Tim!",
+        "bold": false
+      }
+    ],
+    "slack": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2026-11-18T02:16:40Z",
+  "server": {
+    "platform": "discord",
+    "name": "Blolol",
+    "id": "435872362899177472"
+  },
+  "channel": {
+    "name": "perkele",
+    "type": "channel",
+    "id": "435872362899177475"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "id": "435879072980140043"
+  },
+  "content": "@timfromnz that's the one",
+  "formatted": [
+    {
+      "text": "@timfromnz",
+      "mention": { "platform": "discord", "id": "435880338569519114", "name": "timfromnz" }
+    },
+    { "text": " that's " },
+    { "text": "the", "italic": true },
+    { "text": " one" }
+  ]
+}

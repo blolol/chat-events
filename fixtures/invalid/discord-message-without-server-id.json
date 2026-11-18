@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2024-11-27T11:36:11Z",
+  "server": {
+    "platform": "discord",
+    "name": "Blolol"
+  },
+  "channel": {
+    "name": "perkele",
+    "type": "channel",
+    "id": "435872362899177475"
+  },
+  "user": {
+    "name": "Doolan",
+    "id": "435879072980140043"
+  },
+  "content": "Hello world!"
+}

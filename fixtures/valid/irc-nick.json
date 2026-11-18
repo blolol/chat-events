@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "type": "nick",
+  "timestamp": "2026-11-18T03:12:30Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan|work",
+    "host": "6s2pmcv4a9ria.blolol.com",
+    "user": "~doolan",
+    "authname": "doolan"
+  },
+  "content": "Doolan is now known as Doolan|work",
+  "nick": {
+    "previous": "Doolan"
+  }
+}

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ruby:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        # 3.4 is what the Rails app runs
+        ruby-version: ["3.4", "4.0"]
+
+    steps:
+      # https://github.com/actions/checkout
+      - uses: actions/checkout@v7
+
+      # https://github.com/ruby/setup-ruby
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+          bundler-cache: true
+
+      # Checks every schema against the 2020-12 meta-schema, and every fixture against the schemas
+      - name: Run tests
+        run: bundle exec rake test
+
+  go:
+    runs-on: ubuntu-latest
+
+    steps:
+      # https://github.com/actions/checkout
+      - uses: actions/checkout@v7
+
+      # https://github.com/actions/setup-go
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+
+      # https://github.com/actions/setup-node
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Check generated Go types are up to date
+        run: |
+          bin/generate-go
+          git diff --exit-code -- chatevents
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Run tests
+        run: go test ./...

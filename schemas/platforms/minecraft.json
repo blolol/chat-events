@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Minecraft",
+  "description": "What Minecraft adds to events from the Minecraft mod. Players are identified by UUID, and chat by channel name.",
+  "type": "object",
+  "properties": {
+    "channel": { "$ref": "#/$defs/channel_address" },
+    "user": { "required": ["uuid"] }
+  },
+  "$defs": {
+    "channel_address": {
+      "type": "object",
+      "required": ["name"]
+    },
+    "representation": {
+      "description": "Minecraft's JSON text format (https://minecraft.wiki/w/Text_component_format): a string, a component or a list of components.",
+      "type": ["string", "object", "array"]
+    }
+  }
+}

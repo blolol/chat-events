@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2026-11-18T02:15:09Z",
+  "server": {
+    "platform": "discord",
+    "name": "Blolol",
+    "id": "435872362899177472"
+  },
+  "channel": {
+    "name": "perkele",
+    "type": "channel",
+    "id": "435872362899177475"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "id": "435879072980140043"
+  },
+  "message_id": "1308001942113566771",
+  "content": "this one? https://cdn.discordapp.com/attachments/435872362899177475/1308001941555724350/oven.jpg",
+  "attachments": [
+    {
+      "url": "https://cdn.discordapp.com/attachments/435872362899177475/1308001941555724350/oven.jpg",
+      "filename": "oven.jpg",
+      "content_type": "image/jpeg",
+      "size": 284113
+    }
+  ],
+  "reply": {
+    "message_id": "1308001766412173402",
+    "user": {
+      "name": "timfromnz",
+      "id": "435880338569519114"
+    },
+    "content": "which oven"
+  }
+}

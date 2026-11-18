@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2024-11-27T11:36:11Z",
+  "server": {
+    "platform": "minecraft",
+    "name": "Perkpack 4",
+    "address": "mc.blolol.com",
+    "version": "1.21"
+  },
+  "channel": {
+    "name": "global"
+  },
+  "user": {
+    "name": "Doolan"
+  },
+  "content": "Hello world!"
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Channel",
+  "description": "On an event from a chat platform, where it happened. On a chat event from a service, where it should go, unless it has a gateway. Platforms identify channels their own way: IRC and Minecraft by name, Discord by ID.",
+  "type": "object",
+  "anyOf": [
+    { "required": ["name"] },
+    { "required": ["id"] }
+  ],
+  "properties": {
+    "name": {
+      "description": "The channel name as the platform shows it, such as #perkele. On IRC, a DM's name is the other user's nick.",
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "description": "Discord: the channel ID.",
+      "type": "string"
+    },
+    "type": {
+      "title": "Channel type",
+      "description": "Whether the channel is shared or a direct message. DMs never belong to a gateway and are never archived.",
+      "enum": ["channel", "dm"],
+      "default": "channel"
+    },
+    "platform": {
+      "description": "On a chat event from a service with no gateway: the one platform whose relay posts it.",
+      "$ref": "defs.json#/$defs/chat_platform"
+    }
+  }
+}

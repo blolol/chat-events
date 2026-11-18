@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "type": "join",
+  "timestamp": "2026-11-18T03:00:12Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "host": "6s2pmcv4a9ria.blolol.com",
+    "user": "~doolan",
+    "realname": "Jack Doolan",
+    "authname": "doolan"
+  },
+  "content": "Doolan joined #perkele"
+}

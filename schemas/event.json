@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event",
+  "description": "An event on the chat:events stream: the JSON in a stream entry's payload field. Validate events against this schema. It picks the event type's schema by type, and the platform's schema by server.platform and channel.platform.",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "type": {
+      "enum": [
+        "message", "join", "leave", "nick", "topic",
+        "minecraft:advancement", "wheaties:invocation", "bridge:gateways:update"
+      ]
+    }
+  },
+  "allOf": [
+    { "if": { "$ref": "#/$defs/type/message" }, "then": { "$ref": "events/message.json" } },
+    { "if": { "$ref": "#/$defs/type/join" }, "then": { "$ref": "events/join.json" } },
+    { "if": { "$ref": "#/$defs/type/leave" }, "then": { "$ref": "events/leave.json" } },
+    { "if": { "$ref": "#/$defs/type/nick" }, "then": { "$ref": "events/nick.json" } },
+    { "if": { "$ref": "#/$defs/type/topic" }, "then": { "$ref": "events/topic.json" } },
+    {
+      "description": "Only minecraft emits this type.",
+      "if": { "$ref": "#/$defs/type/minecraft_advancement" },
+      "then": { "allOf": [{ "$ref": "events/minecraft-advancement.json" }, { "$ref": "#/$defs/from/minecraft" }] }
+    },
+    {
+      "description": "Only wheaties emits this type.",
+      "if": { "$ref": "#/$defs/type/wheaties_invocation" },
+      "then": { "allOf": [{ "$ref": "events/wheaties-invocation.json" }, { "$ref": "#/$defs/from/wheaties" }] }
+    },
+    {
+      "description": "Only bridge emits this type.",
+      "if": { "$ref": "#/$defs/type/bridge_gateways_update" },
+      "then": { "allOf": [{ "$ref": "events/bridge-gateways-update.json" }, { "$ref": "#/$defs/from/bridge" }] }
+    },
+    { "if": { "$ref": "#/$defs/from/irc" }, "then": { "$ref": "platforms/irc.json" } },
+    { "if": { "$ref": "#/$defs/from/discord" }, "then": { "$ref": "platforms/discord.json" } },
+    { "if": { "$ref": "#/$defs/from/minecraft" }, "then": { "$ref": "platforms/minecraft.json" } },
+    {
+      "if": { "$ref": "#/$defs/to/irc" },
+      "then": { "properties": { "channel": { "$ref": "platforms/irc.json#/$defs/channel_address" } } }
+    },
+    {
+      "if": { "$ref": "#/$defs/to/discord" },
+      "then": { "properties": { "channel": { "$ref": "platforms/discord.json#/$defs/channel_address" } } }
+    },
+    {
+      "if": { "$ref": "#/$defs/to/minecraft" },
+      "then": { "properties": { "channel": { "$ref": "platforms/minecraft.json#/$defs/channel_address" } } }
+    }
+  ],
+  "$defs": {
+    "type": {
+      "message": { "required": ["type"], "properties": { "type": { "const": "message" } } },
+      "join": { "required": ["type"], "properties": { "type": { "const": "join" } } },
+      "leave": { "required": ["type"], "properties": { "type": { "const": "leave" } } },
+      "nick": { "required": ["type"], "properties": { "type": { "const": "nick" } } },
+      "topic": { "required": ["type"], "properties": { "type": { "const": "topic" } } },
+      "minecraft_advancement": {
+        "required": ["type"],
+        "properties": { "type": { "const": "minecraft:advancement" } }
+      },
+      "wheaties_invocation": {
+        "required": ["type"],
+        "properties": { "type": { "const": "wheaties:invocation" } }
+      },
+      "bridge_gateways_update": {
+        "required": ["type"],
+        "properties": { "type": { "const": "bridge:gateways:update" } }
+      }
+    },
+    "from": {
+      "irc": {
+        "required": ["server"],
+        "properties": { "server": { "required": ["platform"], "properties": { "platform": { "const": "irc" } } } }
+      },
+      "discord": {
+        "required": ["server"],
+        "properties": { "server": { "required": ["platform"], "properties": { "platform": { "const": "discord" } } } }
+      },
+      "minecraft": {
+        "required": ["server"],
+        "properties": { "server": { "required": ["platform"], "properties": { "platform": { "const": "minecraft" } } } }
+      },
+      "wheaties": {
+        "required": ["server"],
+        "properties": { "server": { "required": ["platform"], "properties": { "platform": { "const": "wheaties" } } } }
+      },
+      "bridge": {
+        "required": ["server"],
+        "properties": { "server": { "required": ["platform"], "properties": { "platform": { "const": "bridge" } } } }
+      }
+    },
+    "to": {
+      "irc": {
+        "required": ["channel"],
+        "properties": { "channel": { "required": ["platform"], "properties": { "platform": { "const": "irc" } } } }
+      },
+      "discord": {
+        "required": ["channel"],
+        "properties": { "channel": { "required": ["platform"], "properties": { "platform": { "const": "discord" } } } }
+      },
+      "minecraft": {
+        "required": ["channel"],
+        "properties": { "channel": { "required": ["platform"], "properties": { "platform": { "const": "minecraft" } } } }
+      }
+    }
+  }
+}

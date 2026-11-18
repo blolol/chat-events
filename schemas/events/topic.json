@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "topic",
+  "description": "A user changed a channel's topic. user is who changed it. Gateways don't mirror it by default.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "required": ["topic"],
+  "properties": {
+    "type": { "const": "topic" },
+    "topic": {
+      "title": "Topic change",
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "description": "The new topic. Empty when the topic was cleared.",
+          "type": "string"
+        },
+        "previous": {
+          "description": "The topic before the change, when the relay knows it.",
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gateway reference",
+  "description": "The gateway a chat event belongs to. When an event has one, relays route by it and ignore channel. gateway.id is also a stream entry field.",
+  "type": "object",
+  "required": ["id"],
+  "properties": {
+    "id": { "$ref": "defs.json#/$defs/gateway_id" }
+  }
+}

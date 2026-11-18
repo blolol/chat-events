@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "type": "leave",
+  "timestamp": "2026-11-18T03:05:44Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "host": "6s2pmcv4a9ria.blolol.com",
+    "user": "~doolan"
+  },
+  "content": "Doolan was kicked from #perkele by timfromnz (enough about the oven)"
+}

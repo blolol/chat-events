@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bridge:gateways:update",
+  "description": "Rails changed a gateway. It writes the same snapshot to the bridge:gateways key in the same transaction.",
+  "type": "object",
+  "allOf": [{ "$ref": "../control-event.json" }],
+  "required": ["gateways"],
+  "properties": {
+    "type": { "const": "bridge:gateways:update" },
+    "gateways": { "$ref": "../gateways.json" }
+  }
+}

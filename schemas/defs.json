@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared definitions",
+  "description": "Small types that more than one schema uses.",
+  "$defs": {
+    "platform": {
+      "title": "Platform",
+      "description": "Where an event came from: a chat platform, or a service that isn't one. Adding a platform doesn't change the schema version.",
+      "enum": ["irc", "discord", "minecraft", "wheaties", "relay", "bridge"]
+    },
+    "chat_platform": {
+      "title": "Chat platform",
+      "description": "A chat platform, which has a relay that posts events to it.",
+      "enum": ["irc", "discord", "minecraft"]
+    },
+    "service_platform": {
+      "title": "Service platform",
+      "description": "A service that isn't a chat platform. Its chat events say where they should go, not where they happened.",
+      "enum": ["wheaties", "relay", "bridge"]
+    },
+    "timestamp": {
+      "description": "An ISO 8601 timestamp in UTC.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "stream_entry_id": {
+      "description": "A Redis stream entry ID on chat:events.",
+      "type": "string",
+      "pattern": "^[0-9]+-[0-9]+$"
+    },
+    "gateway_id": {
+      "description": "A gateway's slug, which never changes once the gateway is created.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "snowflake": {
+      "description": "A Discord ID.",
+      "type": "string",
+      "pattern": "^[0-9]{17,20}$"
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}

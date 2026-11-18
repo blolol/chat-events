@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "leave",
+  "description": "A user left a channel: an IRC PART, QUIT or KICK, a Discord member leaving, being kicked or banned, or a Minecraft player logging out. Gateways don't mirror it by default.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "required": ["leave"],
+  "properties": {
+    "type": { "const": "leave" },
+    "leave": {
+      "title": "Leave details",
+      "type": "object",
+      "required": ["reason"],
+      "properties": {
+        "reason": {
+          "title": "Leave reason",
+          "description": "left: the user chose to leave the channel (IRC PART). quit: the user disconnected (IRC QUIT, Minecraft logout). kicked and banned: someone removed them.",
+          "enum": ["left", "quit", "kicked", "banned"]
+        },
+        "message": {
+          "description": "The part, quit or kick message, if there was one.",
+          "type": "string"
+        },
+        "by": {
+          "description": "Who kicked or banned the user, when the platform says.",
+          "$ref": "../user.json"
+        }
+      }
+    }
+  }
+}

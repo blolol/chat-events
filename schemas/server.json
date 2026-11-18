@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Server",
+  "description": "The platform and server an event came from. Services name their instance, such as a pod.",
+  "type": "object",
+  "required": ["platform", "name"],
+  "properties": {
+    "platform": { "$ref": "defs.json#/$defs/platform" },
+    "name": {
+      "description": "A descriptive server name, such as irc.blolol.com, or a service's instance name. Also a stream entry field.",
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "description": "Discord: the guild ID.",
+      "type": "string"
+    },
+    "address": {
+      "description": "Minecraft: the address players connect to.",
+      "type": "string"
+    },
+    "version": {
+      "description": "Minecraft: the game version.",
+      "type": "string"
+    }
+  }
+}

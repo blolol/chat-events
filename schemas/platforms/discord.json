@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Discord",
+  "description": "What Discord adds to events from the Discord relay, and Discord's message limits. Discord identifies everything by ID. The limit that 6,000 characters in total may appear across a message's embeds can't be written in JSON Schema, so validators check it in code.",
+  "type": "object",
+  "required": ["server"],
+  "properties": {
+    "server": { "required": ["id"], "properties": { "id": { "$ref": "../defs.json#/$defs/snowflake" } } },
+    "channel": { "$ref": "#/$defs/channel_address" },
+    "user": { "required": ["id"], "properties": { "id": { "$ref": "../defs.json#/$defs/snowflake" } } }
+  },
+  "$defs": {
+    "channel_address": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "$ref": "../defs.json#/$defs/snowflake" } }
+    },
+    "representation": {
+      "description": "A Discord webhook payload (https://discord.com/developers/docs/resources/webhook#execute-webhook). Only the fields with limits are listed; others pass through.",
+      "type": "object",
+      "anyOf": [
+        { "required": ["content"] },
+        { "required": ["embeds"] }
+      ],
+      "properties": {
+        "content": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "username": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "avatar_url": { "type": "string", "format": "uri" },
+        "embeds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": { "$ref": "#/$defs/embed" }
+        }
+      }
+    },
+    "embed": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 256 },
+        "description": { "type": "string", "maxLength": 4096 },
+        "url": { "type": "string", "format": "uri" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "color": { "type": "integer", "minimum": 0, "maximum": 16777215 },
+        "footer": {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "text": { "type": "string", "maxLength": 2048 },
+            "icon_url": { "type": "string", "format": "uri" }
+          }
+        },
+        "author": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string", "maxLength": 256 },
+            "url": { "type": "string", "format": "uri" },
+            "icon_url": { "type": "string", "format": "uri" }
+          }
+        },
+        "image": {
+          "type": "object",
+          "required": ["url"],
+          "properties": { "url": { "type": "string", "format": "uri" } }
+        },
+        "thumbnail": {
+          "type": "object",
+          "required": ["url"],
+          "properties": { "url": { "type": "string", "format": "uri" } }
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 25,
+          "items": {
+            "type": "object",
+            "required": ["name", "value"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 256 },
+              "value": { "type": "string", "minLength": 1, "maxLength": 1024 },
+              "inline": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

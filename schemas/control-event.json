@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Control event",
+  "description": "An event that coordinates services instead of carrying chat. It never has content, so a relay that falls back to content can't post it.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "envelope.json" },
+    { "not": { "required": ["content"] } }
+  ]
+}

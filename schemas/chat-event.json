@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chat event",
+  "description": "An event that relays post to chat. Relays only post events that have content.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "envelope.json" },
+    {
+      "description": "A chat event from a service says where it should go: to a gateway, or to one platform's channel.",
+      "if": {
+        "required": ["server"],
+        "properties": {
+          "server": {
+            "required": ["platform"],
+            "properties": { "platform": { "$ref": "defs.json#/$defs/service_platform" } }
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          { "required": ["gateway"] },
+          {
+            "required": ["channel"],
+            "properties": { "channel": { "required": ["platform"] } }
+          }
+        ]
+      }
+    }
+  ],
+  "required": ["channel", "user", "content"],
+  "properties": {
+    "channel": { "$ref": "channel.json" },
+    "gateway": { "$ref": "gateway.json" },
+    "user": { "$ref": "user.json" },
+    "content": {
+      "description": "A human-readable plain text version of the event, for the archive, Wheaties.history and platforms without a representation.",
+      "type": "string",
+      "minLength": 1
+    },
+    "formatted": { "$ref": "formatted.json" },
+    "representations": { "$ref": "representations.json" },
+    "invocation": {
+      "title": "Invocation output",
+      "description": "On an event Wheaties sent while running a command: which invocation sent it.",
+      "type": "object",
+      "required": ["id", "sequence"],
+      "properties": {
+        "id": {
+          "description": "The top-level invocation's record ID (a UUIDv7). Also a stream entry field.",
+          "$ref": "defs.json#/$defs/uuid"
+        },
+        "sequence": {
+          "description": "Counts up across the whole top-level invocation, so consumers can detect a missing message.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "stack": {
+          "description": "The commands that sent this message, outermost first.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

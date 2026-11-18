@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2026-11-17T23:40:03.409Z",
+  "server": {
+    "platform": "wheaties",
+    "name": "prd-runner-6c9f7d8b5-k2x7m"
+  },
+  "channel": {
+    "name": "#perkele"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Wheaties"
+  },
+  "content": "Liftoff!",
+  "in_reply_to": "1794958801123-0",
+  "invocation": {
+    "id": "01a1ebe1-b91c-7c4e-9a3f-6d2b8e1f0a57",
+    "sequence": 2,
+    "stack": ["countdown"]
+  },
+  "formatted": [
+    { "text": "Liftoff!", "bold": true }
+  ]
+}

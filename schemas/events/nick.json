@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "nick",
+  "description": "A user changed their nick. user.name is the new nick. On IRC, a nick change isn't tied to a channel, so the relay emits one event for each channel it shares with the user. Gateways don't mirror it by default.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "required": ["nick"],
+  "properties": {
+    "type": { "const": "nick" },
+    "nick": {
+      "title": "Nick change",
+      "type": "object",
+      "required": ["previous"],
+      "properties": {
+        "previous": {
+          "description": "The user's nick before the change.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

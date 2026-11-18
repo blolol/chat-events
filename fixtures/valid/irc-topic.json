@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "type": "topic",
+  "timestamp": "2026-11-18T03:20:00Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "timfromnz",
+    "authname": "timfromnz"
+  },
+  "content": "timfromnz changed the topic of #perkele to: check your ovens",
+  "topic": {
+    "text": "check your ovens",
+    "previous": "perkele"
+  }
+}

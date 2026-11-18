@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "wheaties:invocation",
+  "description": "A command invocation's lifecycle. Relays use it only to show and clear a typing indicator in channel, and never post it.",
+  "type": "object",
+  "allOf": [
+    { "$ref": "../control-event.json" },
+    {
+      "description": "Like a chat event from a service, it says which relays show the typing indicator: a gateway's, or one platform's.",
+      "if": { "not": { "required": ["gateway"] } },
+      "then": { "properties": { "channel": { "required": ["platform"] } } }
+    }
+  ],
+  "required": ["channel", "invocation"],
+  "properties": {
+    "type": { "const": "wheaties:invocation" },
+    "channel": { "$ref": "../channel.json" },
+    "gateway": { "$ref": "../gateway.json" },
+    "invocation": {
+      "title": "Invocation status",
+      "type": "object",
+      "required": ["id", "status", "command"],
+      "properties": {
+        "id": {
+          "description": "The invocation record's ID (a UUIDv7). Also a stream entry field.",
+          "$ref": "../defs.json#/$defs/uuid"
+        },
+        "status": { "title": "Invocation state", "enum": ["started", "finished", "failed", "timed_out"] },
+        "command": {
+          "description": "The top-level command's name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "messages": {
+          "description": "When the invocation has ended: how many messages it posted.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "description": "When the invocation has ended: how long it ran.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "error": {
+          "title": "Invocation error",
+          "description": "Why a failed invocation failed. The error also goes to chat as a normal message.",
+          "type": "object",
+          "required": ["class", "message"],
+          "properties": {
+            "class": { "type": "string", "minLength": 1 },
+            "message": { "type": "string" }
+          }
+        }
+      },
+      "if": { "properties": { "status": { "const": "failed" } } },
+      "then": { "required": ["error"] }
+    }
+  }
+}

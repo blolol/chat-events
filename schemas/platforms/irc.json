@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IRC",
+  "description": "What IRC adds to events from the IRC relay. IRC identifies channels by name. user.authname is set when the user is logged in, which identity resolution needs.",
+  "type": "object",
+  "properties": {
+    "channel": { "$ref": "#/$defs/channel_address" }
+  },
+  "$defs": {
+    "channel_address": {
+      "type": "object",
+      "required": ["name"]
+    },
+    "representation": {
+      "description": "An IRC message. content may use mIRC formatting codes (https://modern.ircdocs.horse/formatting.html).",
+      "type": "object",
+      "required": ["content"],
+      "properties": {
+        "type": {
+          "enum": ["message", "action", "notice"],
+          "default": "message"
+        },
+        "nick": {
+          "description": "A nick to post as, through RELAYMSG, which requires a / in the nick.",
+          "type": "string",
+          "pattern": "^[^\\s/]+/[^\\s]+$"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

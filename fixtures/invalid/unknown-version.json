@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "type": "message",
+  "timestamp": "2024-11-27T11:36:11Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "user": {
+    "name": "Doolan",
+    "host": "6s2pmcv4a9ria.blolol.com",
+    "user": "~doolan",
+    "realname": "Jack Doolan",
+    "authname": "doolan"
+  },
+  "content": "Hello world!"
+}

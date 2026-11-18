@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Generates the Go types in chatevents/types.go from the event type schemas with quicktype.
+# Needs Node and Go.
+#
+# quicktype ignores if/then, so the generated types leave out the rules that event.json adds,
+# such as each platform's required IDs. Relays are consumers, so they don't validate.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+npx --yes quicktype@26.0.0 \
+  --src-lang schema \
+  --lang go \
+  --package chatevents \
+  --out chatevents/types.go \
+  schemas/events/*.json
+
+gofmt -w chatevents/types.go

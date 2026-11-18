@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gateway snapshot",
+  "description": "Every gateway, as Rails publishes it to the bridge:gateways key and in bridge:gateways:update events. A platform channel belongs to at most one gateway.",
+  "type": "object",
+  "required": ["version", "gateways"],
+  "properties": {
+    "version": {
+      "description": "Increases with every change. Relays ignore a snapshot that isn't newer than the one they have.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "gateways": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/gateway" }
+    }
+  },
+  "$defs": {
+    "gateway": {
+      "title": "Gateway",
+      "type": "object",
+      "required": ["id", "name", "channels"],
+      "properties": {
+        "id": { "$ref": "defs.json#/$defs/gateway_id" },
+        "name": { "type": "string", "minLength": 1 },
+        "channels": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/channel" }
+        }
+      }
+    },
+    "channel": {
+      "title": "Gateway channel",
+      "description": "A platform channel, identified the way its platform identifies channels: by name on IRC and Minecraft, by ID on Discord.",
+      "type": "object",
+      "required": ["platform", "server"],
+      "properties": {
+        "platform": { "$ref": "defs.json#/$defs/chat_platform" },
+        "server": {
+          "description": "The server: its name on IRC and Minecraft, the guild ID on Discord.",
+          "type": "string",
+          "minLength": 1
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "platform": { "const": "discord" } } },
+          "then": { "required": ["id"] },
+          "else": { "required": ["name"] }
+        }
+      ]
+    }
+  }
+}

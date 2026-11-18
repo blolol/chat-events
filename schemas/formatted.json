@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Formatted content",
+  "description": "Spans of styled text that work on every platform. Each relay renders them its own way. The event's content is the same message as plain text.",
+  "type": "array",
+  "minItems": 1,
+  "items": { "$ref": "#/$defs/span" },
+  "$defs": {
+    "span": {
+      "title": "Span",
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "description": "The span's text. For a mention, how to show it on platforms that can't mention that identity.",
+          "type": "string",
+          "minLength": 1
+        },
+        "bold": { "type": "boolean" },
+        "italic": { "type": "boolean" },
+        "underline": { "type": "boolean" },
+        "strikethrough": { "type": "boolean" },
+        "monospace": { "type": "boolean" },
+        "color": {
+          "title": "Color",
+          "description": "One of IRC's 16 colors, in order from 0 to 15. Minecraft's named colors line up with them. Discord drops colors.",
+          "enum": [
+            "white", "black", "blue", "green", "red", "brown", "magenta", "orange",
+            "yellow", "light_green", "cyan", "light_cyan", "light_blue", "pink", "grey", "light_grey"
+          ]
+        },
+        "mention": { "$ref": "#/$defs/mention" }
+      }
+    },
+    "mention": {
+      "title": "Mention",
+      "description": "A platform identity the span mentions, such as a Discord user, which Discord renders as <@id>.",
+      "type": "object",
+      "required": ["platform"],
+      "anyOf": [
+        { "required": ["name"] },
+        { "required": ["id"] },
+        { "required": ["uuid"] }
+      ],
+      "properties": {
+        "platform": { "$ref": "defs.json#/$defs/chat_platform" },
+        "name": { "type": "string", "minLength": 1 },
+        "id": { "type": "string" },
+        "uuid": { "$ref": "defs.json#/$defs/uuid" }
+      }
+    }
+  }
+}

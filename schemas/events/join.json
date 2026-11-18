@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "join",
+  "description": "A user joined a channel: an IRC JOIN, a Discord member joining the server, or a Minecraft player logging in. Gateways don't mirror it by default.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "properties": {
+    "type": { "const": "join" }
+  }
+}
