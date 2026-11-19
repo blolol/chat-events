@@ -341,6 +341,10 @@ type LeaveDetails struct {
 //
 // The fields every event has, chat or control.
 type Message struct {
+	// True when the sender meant this message as a reply to the event in in_reply_to, such as
+	// Wheaties.reply: relays post it as a native reply on Discord, or with a "nick: " prefix on
+	// IRC. Absent when in_reply_to only traces what triggered the message, such as Wheaties.say.
+	AsReply *bool `json:"as_reply,omitempty"`
 	// Files attached to the message. Their URLs are also in content, so platforms without
 	// attachments still show them.
 	Attachments []Attachment `json:"attachments,omitempty"`

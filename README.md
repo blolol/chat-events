@@ -16,7 +16,7 @@ Every event has `version`, `type`, `timestamp` and `server`. There are two arche
 
 | Type | Kind | Schema |
 | --- | --- | --- |
-| `message` | chat | [`events/message.json`](schemas/events/message.json): attachments, replies and the platform's message ID |
+| `message` | chat | [`events/message.json`](schemas/events/message.json): attachments, replies, `as_reply` for messages meant as replies to `in_reply_to`, and the platform's message ID |
 | `join` | chat | [`events/join.json`](schemas/events/join.json) |
 | `leave` | chat | [`events/leave.json`](schemas/events/leave.json): IRC parts, quits and kicks, and their equivalents on other platforms, with a `reason` |
 | `nick` | chat | [`events/nick.json`](schemas/events/nick.json): `user.name` is the new nick, `nick.previous` the old one |

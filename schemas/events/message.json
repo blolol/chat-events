@@ -4,6 +4,7 @@
   "description": "A chat message, from a user on a chat platform or from a service such as Wheaties.",
   "type": "object",
   "allOf": [{ "$ref": "../chat-event.json" }],
+  "dependentRequired": { "as_reply": ["in_reply_to"] },
   "properties": {
     "type": { "const": "message" },
     "message_id": {
@@ -30,6 +31,10 @@
           }
         }
       }
+    },
+    "as_reply": {
+      "description": "True when the sender meant this message as a reply to the event in in_reply_to, such as Wheaties.reply: relays post it as a native reply on Discord, or with a \"nick: \" prefix on IRC. Absent when in_reply_to only traces what triggered the message, such as Wheaties.say.",
+      "const": true
     },
     "reply": {
       "title": "Reply",
