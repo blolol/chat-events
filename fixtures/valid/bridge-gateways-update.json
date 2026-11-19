@@ -12,6 +12,8 @@
       {
         "id": "perkele",
         "name": "Perkele",
+        "archive": true,
+        "mirror": ["message", "topic"],
         "channels": [
           { "platform": "irc", "server": "irc.blolol.com", "name": "#perkele" },
           { "platform": "discord", "server": "435872362899177472", "id": "435872362899177475" }

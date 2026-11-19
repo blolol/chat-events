@@ -29,6 +29,11 @@
       "type": "string",
       "pattern": "^[0-9]+-[0-9]+$"
     },
+    "chat_event_type": {
+      "title": "Chat event type",
+      "description": "An event type that relays post to chat, as opposed to a control event type. Adding one doesn't change the schema version.",
+      "enum": ["message", "join", "leave", "nick", "topic", "minecraft:advancement"]
+    },
     "gateway_id": {
       "description": "A gateway's slug, which never changes once the gateway is created.",
       "type": "string",

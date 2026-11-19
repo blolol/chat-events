@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "type": "bridge:gateways:update",
+  "timestamp": "2026-11-18T01:12:44.031Z",
+  "server": {
+    "platform": "bridge",
+    "name": "prd-web-5d8c7b9f4-q7x2n"
+  },
+  "gateways": {
+    "version": 42,
+    "gateways": [
+      {
+        "id": "perkele",
+        "name": "Perkele",
+        "archive": true,
+        "mirror": [
+          "message",
+          "wheaties:invocation"
+        ],
+        "channels": [
+          {
+            "platform": "irc",
+            "server": "irc.blolol.com",
+            "name": "#perkele"
+          },
+          {
+            "platform": "discord",
+            "server": "435872362899177472",
+            "id": "435872362899177475"
+          }
+        ]
+      },
+      {
+        "id": "poundtown",
+        "name": "Poundtown",
+        "channels": [
+          {
+            "platform": "irc",
+            "server": "irc.blolol.com",
+            "name": "##"
+          },
+          {
+            "platform": "discord",
+            "server": "435872362899177472",
+            "id": "435872362899177480"
+          }
+        ]
+      }
+    ]
+  }
+}

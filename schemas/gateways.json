@@ -23,6 +23,16 @@
       "properties": {
         "id": { "$ref": "defs.json#/$defs/gateway_id" },
         "name": { "type": "string", "minLength": 1 },
+        "archive": {
+          "description": "Whether the chat log archiver keeps this gateway's chat events. It's off until the people in the room agree. Absent means false.",
+          "type": "boolean"
+        },
+        "mirror": {
+          "description": "The chat event types that relays post to the gateway's other platforms. Absent means only message.",
+          "type": "array",
+          "items": { "$ref": "defs.json#/$defs/chat_event_type" },
+          "uniqueItems": true
+        },
         "channels": {
           "type": "array",
           "items": { "$ref": "#/$defs/channel" }

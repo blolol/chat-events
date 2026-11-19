@@ -144,9 +144,15 @@ type GatewaySnapshot struct {
 }
 
 type Gateway struct {
+	// Whether the chat log archiver keeps this gateway's chat events. It's off until the people
+	// in the room agree. Absent means false.
+	Archive  *bool            `json:"archive,omitempty"`
 	Channels []GatewayChannel `json:"channels"`
 	ID       string           `json:"id"`
-	Name     string           `json:"name"`
+	// The chat event types that relays post to the gateway's other platforms. Absent means only
+	// message.
+	Mirror []ChatEventType `json:"mirror,omitempty"`
+	Name   string          `json:"name"`
 }
 
 // A platform channel, identified the way its platform identifies channels: by name on IRC
@@ -556,6 +562,19 @@ const (
 	ChatPlatformDiscord   ChatPlatform = "discord"
 	ChatPlatformIRC       ChatPlatform = "irc"
 	ChatPlatformMinecraft ChatPlatform = "minecraft"
+)
+
+// An event type that relays post to chat, as opposed to a control event type. Adding one
+// doesn't change the schema version.
+type ChatEventType string
+
+const (
+	ChatEventTypeJoin                 ChatEventType = "join"
+	ChatEventTypeLeave                ChatEventType = "leave"
+	ChatEventTypeMessage              ChatEventType = "message"
+	ChatEventTypeMinecraftAdvancement ChatEventType = "minecraft:advancement"
+	ChatEventTypeNick                 ChatEventType = "nick"
+	ChatEventTypeTopic                ChatEventType = "topic"
 )
 
 // Where an event came from: a chat platform, or a service that isn't one. Adding a platform

@@ -23,7 +23,7 @@ Every event has `version`, `type`, `timestamp` and `server`. There are two arche
 | `topic` | chat | [`events/topic.json`](schemas/events/topic.json) |
 | `minecraft:advancement` | chat | [`events/minecraft-advancement.json`](schemas/events/minecraft-advancement.json) |
 | `wheaties:invocation` | control | [`events/wheaties-invocation.json`](schemas/events/wheaties-invocation.json): an invocation's lifecycle, which relays use for a typing indicator |
-| `bridge:gateways:update` | control | [`events/bridge-gateways-update.json`](schemas/events/bridge-gateways-update.json): a new chat gateway config snapshot ([`gateways.json`](schemas/gateways.json)) |
+| `bridge:gateways:update` | control | [`events/bridge-gateways-update.json`](schemas/events/bridge-gateways-update.json): a new chat gateway config snapshot ([`gateways.json`](schemas/gateways.json)): each gateway's channels, whether it's `archive`d, and the chat event types it `mirror`s |
 
 Core types, which more than one platform emits, aren't namespaced. Types that one platform or service owns are namespaced by it.
 
