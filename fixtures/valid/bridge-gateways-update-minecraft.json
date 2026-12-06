@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "type": "bridge:gateways:update",
+  "timestamp": "2026-12-06T19:02:31.418Z",
+  "server": {
+    "platform": "bridge",
+    "name": "prd-web-5d8c7b9f4-q7x2n"
+  },
+  "gateways": {
+    "version": 43,
+    "gateways": [
+      {
+        "id": "perkele",
+        "name": "Perkele",
+        "mirror": ["message", "minecraft:advancement", "minecraft:death", "join", "leave"],
+        "channels": [
+          { "platform": "irc", "server": "irc.blolol.com", "name": "#perkele" },
+          { "platform": "discord", "server": "435872362899177472", "id": "435872362899177475" },
+          { "platform": "minecraft", "server": "perkpack-4", "name": "global" },
+          { "platform": "minecraft", "server": "vanilla", "name": "global" }
+        ]
+      }
+    ]
+  }
+}

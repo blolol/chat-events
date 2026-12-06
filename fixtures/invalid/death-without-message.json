@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "type": "minecraft:death",
+  "timestamp": "2026-12-06T20:14:09Z",
+  "server": {
+    "platform": "minecraft",
+    "id": "perkpack-4",
+    "name": "Perkpack 4"
+  },
+  "channel": {
+    "name": "global"
+  },
+  "user": {
+    "name": "Doolan",
+    "uuid": "35b14dc6-ee4f-4fbf-8600-8ffa41cee43d"
+  },
+  "content": "Doolan died",
+  "death": {}
+}

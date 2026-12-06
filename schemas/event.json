@@ -8,7 +8,7 @@
     "type": {
       "enum": [
         "message", "join", "leave", "nick", "topic",
-        "minecraft:advancement", "wheaties:invocation", "bridge:gateways:update"
+        "minecraft:advancement", "minecraft:death", "wheaties:invocation", "bridge:gateways:update"
       ]
     }
   },
@@ -22,6 +22,11 @@
       "description": "Only minecraft emits this type.",
       "if": { "$ref": "#/$defs/type/minecraft_advancement" },
       "then": { "allOf": [{ "$ref": "events/minecraft-advancement.json" }, { "$ref": "#/$defs/from/minecraft" }] }
+    },
+    {
+      "description": "Only minecraft emits this type.",
+      "if": { "$ref": "#/$defs/type/minecraft_death" },
+      "then": { "allOf": [{ "$ref": "events/minecraft-death.json" }, { "$ref": "#/$defs/from/minecraft" }] }
     },
     {
       "description": "Only wheaties emits this type.",
@@ -59,6 +64,10 @@
       "minecraft_advancement": {
         "required": ["type"],
         "properties": { "type": { "const": "minecraft:advancement" } }
+      },
+      "minecraft_death": {
+        "required": ["type"],
+        "properties": { "type": { "const": "minecraft:death" } }
       },
       "wheaties_invocation": {
         "required": ["type"],

@@ -22,6 +22,7 @@ Every event has `version`, `type`, `timestamp` and `server`. There are two arche
 | `nick` | chat | [`events/nick.json`](schemas/events/nick.json): `user.name` is the new nick, `nick.previous` the old one |
 | `topic` | chat | [`events/topic.json`](schemas/events/topic.json) |
 | `minecraft:advancement` | chat | [`events/minecraft-advancement.json`](schemas/events/minecraft-advancement.json) |
+| `minecraft:death` | chat | [`events/minecraft-death.json`](schemas/events/minecraft-death.json): the game's death message, and the killer when it was a player |
 | `wheaties:invocation` | control | [`events/wheaties-invocation.json`](schemas/events/wheaties-invocation.json): an invocation's lifecycle, which relays use for a typing indicator |
 | `bridge:gateways:update` | control | [`events/bridge-gateways-update.json`](schemas/events/bridge-gateways-update.json): a new chat gateway config snapshot ([`gateways.json`](schemas/gateways.json)): each gateway's channels, whether it's `archive`d, and the chat event types it `mirror`s |
 
@@ -30,6 +31,7 @@ Core types, which more than one platform emits, aren't namespaced. Types that on
 **Validate against [`schemas/event.json`](schemas/event.json).** It picks the schema for the event's `type`, then applies the rules for its platform:
 
 - [`platforms/irc.json`](schemas/platforms/irc.json), [`platforms/discord.json`](schemas/platforms/discord.json) and [`platforms/minecraft.json`](schemas/platforms/minecraft.json) apply to events whose `server.platform` is that platform. They require the IDs that identify things there: `server.id`, `channel.id` and `user.id` on Discord, `user.uuid` on Minecraft and `channel.name` on IRC. On IRC, `user.authname` is set when the user is logged in.
+- **Minecraft has several servers**, unlike IRC and Discord. Each Minecraft server sets `server.id` to its own slug, such as `perkpack-4`, and gateways name a Minecraft channel's `server` by that slug. A Minecraft relay posts events from every other server, including other Minecraft servers, and skips only its own server's events.
 - An event from a service (`wheaties`, `relay` or `bridge`) says where it should go instead of where it happened: either a `gateway`, or a `channel` with a `platform`, which then follows that platform's rules for identifying channels.
 - Each platform schema also defines that platform's `representation`. Discord's encodes its message limits: 2,000 characters of `content`, 10 embeds, a 256-character title, a 4,096-character description and 25 fields with 1,024-character values. JSON Schema can't express Discord's limit of 6,000 characters across all of a message's embeds, so the Ruby validator checks it in code.
 

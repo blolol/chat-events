@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "minecraft:death",
+  "description": "A Minecraft player died.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "required": ["death"],
+  "properties": {
+    "type": { "const": "minecraft:death" },
+    "death": {
+      "type": "object",
+      "required": ["message"],
+      "properties": {
+        "message": {
+          "description": "The game's death message, such as \"Doolan was slain by Zombie\".",
+          "type": "string",
+          "minLength": 1
+        },
+        "killer": {
+          "description": "The player who killed them, when it was a player.",
+          "$ref": "../user.json"
+        }
+      }
+    }
+  }
+}

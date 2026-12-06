@@ -16,6 +16,9 @@
 //    minecraftAdvancement, err := UnmarshalMinecraftAdvancement(bytes)
 //    bytes, err = minecraftAdvancement.Marshal()
 //
+//    minecraftDeath, err := UnmarshalMinecraftDeath(bytes)
+//    bytes, err = minecraftDeath.Marshal()
+//
 //    nick, err := UnmarshalNick(bytes)
 //    bytes, err = nick.Marshal()
 //
@@ -78,6 +81,16 @@ func UnmarshalMinecraftAdvancement(data []byte) (MinecraftAdvancement, error) {
 }
 
 func (r *MinecraftAdvancement) Marshal() ([]byte, error) {
+	return json.Marshal(r)
+}
+
+func UnmarshalMinecraftDeath(data []byte) (MinecraftDeath, error) {
+	var r MinecraftDeath
+	err := json.Unmarshal(data, &r)
+	return r, err
+}
+
+func (r *MinecraftDeath) Marshal() ([]byte, error) {
 	return json.Marshal(r)
 }
 
@@ -161,7 +174,8 @@ type GatewayChannel struct {
 	ID       *string      `json:"id,omitempty"`
 	Name     *string      `json:"name,omitempty"`
 	Platform ChatPlatform `json:"platform"`
-	// The server: its name on IRC and Minecraft, the guild ID on Discord.
+	// The server: its name on IRC, the guild ID on Discord, and its slug (server.id) on
+	// Minecraft.
 	Server string `json:"server"`
 }
 
@@ -169,7 +183,8 @@ type GatewayChannel struct {
 type Server struct {
 	// Minecraft: the address players connect to.
 	Address *string `json:"address,omitempty"`
-	// Discord: the guild ID.
+	// Discord: the guild ID. Minecraft: the server's configured slug, unique among Blolol's
+	// Minecraft servers, since there are several. Gateways identify a Minecraft server by it.
 	ID *string `json:"id,omitempty"`
 	// A descriptive server name, such as irc.blolol.com, or a service's instance name. Also a
 	// stream entry field.
@@ -221,6 +236,9 @@ type Channel struct {
 	Name *string `json:"name,omitempty"`
 	// On a chat event from a service with no gateway: the one platform whose relay posts it.
 	Platform *ChatPlatform `json:"platform,omitempty"`
+	// On a chat event from a service with no gateway, for a platform with several servers: the
+	// one server whose relay posts it. Minecraft: the server's slug (server.id).
+	Server *string `json:"server,omitempty"`
 	// Whether the channel is shared or a direct message. DMs never belong to a gateway and are
 	// never archived.
 	Type *ChannelType `json:"type,omitempty"`
@@ -275,6 +293,8 @@ type InvocationOutput struct {
 // Who kicked or banned the user, when the platform says.
 //
 // Who sent the message being replied to, when the platform says.
+//
+// The player who killed them, when it was a player.
 type User struct {
 	// IRC: the account the user is logged in to, which is their Blolol.com username. Absent
 	// when they aren't logged in.
@@ -435,6 +455,44 @@ type Advancement struct {
 	Name string `json:"name"`
 }
 
+// A Minecraft player died.
+//
+// An event that relays post to chat. Relays only post events that have content.
+//
+// The fields every event has, chat or control.
+type MinecraftDeath struct {
+	Death Death `json:"death"`
+	// The event type. Core types, which more than one platform emits, aren't namespaced. Types
+	// that one platform or service owns are namespaced by it, such as minecraft:advancement.
+	// Also a stream entry field.
+	Type    MinecraftDeathType `json:"type"`
+	Channel Channel            `json:"channel"`
+	// A human-readable plain text version of the event, for the archive, Wheaties.history and
+	// platforms without a representation.
+	Content   string            `json:"content"`
+	Formatted []Span            `json:"formatted,omitempty"`
+	Gateway   *GatewayReference `json:"gateway,omitempty"`
+	// On an event Wheaties sent while running a command: which invocation sent it.
+	Invocation      *InvocationOutput      `json:"invocation,omitempty"`
+	Representations map[string]interface{} `json:"representations,omitempty"`
+	User            User                   `json:"user"`
+	// The stream entry ID of the event that triggered this one, such as the message that
+	// invoked a command. Also a stream entry field.
+	InReplyTo *string `json:"in_reply_to,omitempty"`
+	Server    Server  `json:"server"`
+	// When the event occurred. Also a stream entry field.
+	Timestamp time.Time `json:"timestamp"`
+	// The schema version. It changes only for breaking changes; see the README.
+	Version int64 `json:"version"`
+}
+
+type Death struct {
+	// The player who killed them, when it was a player.
+	Killer *User `json:"killer,omitempty"`
+	// The game's death message, such as "Doolan was slain by Zombie".
+	Message string `json:"message"`
+}
+
 // A user changed their nick. user.name is the new nick. On IRC, a nick change isn't tied to
 // a channel, so the relay emits one event for each channel it shares with the user.
 // Gateways don't mirror it by default.
@@ -577,6 +635,7 @@ const (
 	ChatEventTypeLeave                ChatEventType = "leave"
 	ChatEventTypeMessage              ChatEventType = "message"
 	ChatEventTypeMinecraftAdvancement ChatEventType = "minecraft:advancement"
+	ChatEventTypeMinecraftDeath       ChatEventType = "minecraft:death"
 	ChatEventTypeNick                 ChatEventType = "nick"
 	ChatEventTypeTopic                ChatEventType = "topic"
 )
@@ -665,6 +724,12 @@ type MinecraftAdvancementType string
 
 const (
 	TypeMinecraftAdvancement MinecraftAdvancementType = "minecraft:advancement"
+)
+
+type MinecraftDeathType string
+
+const (
+	TypeMinecraftDeath MinecraftDeathType = "minecraft:death"
 )
 
 type NickType string

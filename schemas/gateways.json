@@ -47,7 +47,7 @@
       "properties": {
         "platform": { "$ref": "defs.json#/$defs/chat_platform" },
         "server": {
-          "description": "The server: its name on IRC and Minecraft, the guild ID on Discord.",
+          "description": "The server: its name on IRC, the guild ID on Discord, and its slug (server.id) on Minecraft.",
           "type": "string",
           "minLength": 1
         },

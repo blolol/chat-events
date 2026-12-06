@@ -26,6 +26,11 @@
     "platform": {
       "description": "On a chat event from a service with no gateway: the one platform whose relay posts it.",
       "$ref": "defs.json#/$defs/chat_platform"
+    },
+    "server": {
+      "description": "On a chat event from a service with no gateway, for a platform with several servers: the one server whose relay posts it. Minecraft: the server's slug (server.id).",
+      "type": "string",
+      "minLength": 1
     }
   }
 }

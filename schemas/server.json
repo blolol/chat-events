@@ -12,7 +12,7 @@
       "minLength": 1
     },
     "id": {
-      "description": "Discord: the guild ID.",
+      "description": "Discord: the guild ID. Minecraft: the server's configured slug, unique among Blolol's Minecraft servers, since there are several. Gateways identify a Minecraft server by it.",
       "type": "string"
     },
     "address": {

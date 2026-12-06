@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "type": "minecraft:death",
+  "timestamp": "2026-12-06T20:14:09Z",
+  "server": {
+    "platform": "minecraft",
+    "id": "perkpack-4",
+    "name": "Perkpack 4",
+    "address": "mc.blolol.com",
+    "version": "26.2"
+  },
+  "channel": {
+    "name": "global"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "uuid": "35b14dc6-ee4f-4fbf-8600-8ffa41cee43d"
+  },
+  "content": "Doolan was shot by timfromnz 💀",
+  "death": {
+    "message": "Doolan was shot by timfromnz",
+    "killer": {
+      "name": "timfromnz",
+      "uuid": "dcec485b-8b47-418e-90bf-feec9689938c"
+    }
+  }
+}

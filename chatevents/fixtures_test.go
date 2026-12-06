@@ -30,6 +30,8 @@ func roundTrip(payload []byte) ([]byte, error) {
 		return decodeAndEncode(payload, UnmarshalTopic)
 	case "minecraft:advancement":
 		return decodeAndEncode(payload, UnmarshalMinecraftAdvancement)
+	case "minecraft:death":
+		return decodeAndEncode(payload, UnmarshalMinecraftDeath)
 	case "wheaties:invocation":
 		return decodeAndEncode(payload, UnmarshalWheatiesInvocation)
 	case "bridge:gateways:update":

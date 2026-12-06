@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2026-12-06T19:05:00Z",
+  "server": {
+    "platform": "wheaties",
+    "name": "prd-bot-865d5444dc-vtddp"
+  },
+  "channel": {
+    "name": "global",
+    "platform": "minecraft",
+    "server": "perkpack-4"
+  },
+  "user": {
+    "name": "Wheaties"
+  },
+  "content": "Server restarting in 5 minutes"
+}
