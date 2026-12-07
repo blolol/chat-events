@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "minecraft:server",
+  "description": "A Minecraft server started, began stopping or stopped. The server itself caused the event, not a player, so its user has a name, such as Minecraft, and no uuid. Servers only send minecraft:server:stopping and minecraft:server:stopped when they shut down cleanly, never when they crash or are killed.",
+  "type": "object",
+  "allOf": [{ "$ref": "../chat-event.json" }],
+  "properties": {
+    "type": { "enum": ["minecraft:server:started", "minecraft:server:stopping", "minecraft:server:stopped"] }
+  }
+}

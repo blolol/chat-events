@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "type": "minecraft:server:stopped",
+  "timestamp": "2026-12-06T23:00:04Z",
+  "server": {
+    "platform": "minecraft",
+    "id": "perkpack-4",
+    "name": "Perkpack 4"
+  },
+  "channel": {
+    "name": "global"
+  },
+  "user": {
+    "name": "Minecraft"
+  },
+  "content": "Perkpack 4 server stopped"
+}

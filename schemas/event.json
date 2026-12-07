@@ -8,7 +8,9 @@
     "type": {
       "enum": [
         "message", "join", "leave", "nick", "topic",
-        "minecraft:advancement", "minecraft:death", "wheaties:invocation", "bridge:gateways:update"
+        "minecraft:advancement", "minecraft:death",
+        "minecraft:server:started", "minecraft:server:stopping", "minecraft:server:stopped",
+        "wheaties:invocation", "bridge:gateways:update"
       ]
     }
   },
@@ -27,6 +29,11 @@
       "description": "Only minecraft emits this type.",
       "if": { "$ref": "#/$defs/type/minecraft_death" },
       "then": { "allOf": [{ "$ref": "events/minecraft-death.json" }, { "$ref": "#/$defs/from/minecraft" }] }
+    },
+    {
+      "description": "Only minecraft emits these types.",
+      "if": { "$ref": "#/$defs/type/minecraft_server" },
+      "then": { "allOf": [{ "$ref": "events/minecraft-server.json" }, { "$ref": "#/$defs/from/minecraft" }] }
     },
     {
       "description": "Only wheaties emits this type.",
@@ -68,6 +75,12 @@
       "minecraft_death": {
         "required": ["type"],
         "properties": { "type": { "const": "minecraft:death" } }
+      },
+      "minecraft_server": {
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["minecraft:server:started", "minecraft:server:stopping", "minecraft:server:stopped"] }
+        }
       },
       "wheaties_invocation": {
         "required": ["type"],

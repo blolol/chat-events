@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "type": "minecraft:server:started",
+  "timestamp": "2026-12-06T21:00:00Z",
+  "server": {
+    "platform": "minecraft",
+    "id": "perkpack-4",
+    "name": "Perkpack 4",
+    "address": "mc.blolol.com",
+    "version": "26.3"
+  },
+  "channel": {
+    "name": "global"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Minecraft"
+  },
+  "content": "Perkpack 4 server started",
+  "representations": {
+    "irc": {
+      "nick": "Server/Perkpack_4",
+      "content": "Perkpack 4 server started"
+    },
+    "discord": {
+      "username": "Perkpack 4",
+      "content": "Perkpack 4 server started"
+    }
+  }
+}

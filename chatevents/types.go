@@ -19,6 +19,9 @@
 //    minecraftDeath, err := UnmarshalMinecraftDeath(bytes)
 //    bytes, err = minecraftDeath.Marshal()
 //
+//    minecraftServer, err := UnmarshalMinecraftServer(bytes)
+//    bytes, err = minecraftServer.Marshal()
+//
 //    nick, err := UnmarshalNick(bytes)
 //    bytes, err = nick.Marshal()
 //
@@ -91,6 +94,16 @@ func UnmarshalMinecraftDeath(data []byte) (MinecraftDeath, error) {
 }
 
 func (r *MinecraftDeath) Marshal() ([]byte, error) {
+	return json.Marshal(r)
+}
+
+func UnmarshalMinecraftServer(data []byte) (MinecraftServer, error) {
+	var r MinecraftServer
+	err := json.Unmarshal(data, &r)
+	return r, err
+}
+
+func (r *MinecraftServer) Marshal() ([]byte, error) {
 	return json.Marshal(r)
 }
 
@@ -493,6 +506,39 @@ type Death struct {
 	Message string `json:"message"`
 }
 
+// A Minecraft server started, began stopping or stopped. The server itself caused the
+// event, not a player, so its user has a name, such as Minecraft, and no uuid. Servers only
+// send minecraft:server:stopping and minecraft:server:stopped when they shut down cleanly,
+// never when they crash or are killed.
+//
+// An event that relays post to chat. Relays only post events that have content.
+//
+// The fields every event has, chat or control.
+type MinecraftServer struct {
+	// The event type. Core types, which more than one platform emits, aren't namespaced. Types
+	// that one platform or service owns are namespaced by it, such as minecraft:advancement.
+	// Also a stream entry field.
+	Type    MinecraftServerType `json:"type"`
+	Channel Channel             `json:"channel"`
+	// A human-readable plain text version of the event, for the archive, Wheaties.history and
+	// platforms without a representation.
+	Content   string            `json:"content"`
+	Formatted []Span            `json:"formatted,omitempty"`
+	Gateway   *GatewayReference `json:"gateway,omitempty"`
+	// On an event Wheaties sent while running a command: which invocation sent it.
+	Invocation      *InvocationOutput      `json:"invocation,omitempty"`
+	Representations map[string]interface{} `json:"representations,omitempty"`
+	User            User                   `json:"user"`
+	// The stream entry ID of the event that triggered this one, such as the message that
+	// invoked a command. Also a stream entry field.
+	InReplyTo *string `json:"in_reply_to,omitempty"`
+	Server    Server  `json:"server"`
+	// When the event occurred. Also a stream entry field.
+	Timestamp time.Time `json:"timestamp"`
+	// The schema version. It changes only for breaking changes; see the README.
+	Version int64 `json:"version"`
+}
+
 // A user changed their nick. user.name is the new nick. On IRC, a nick change isn't tied to
 // a channel, so the relay emits one event for each channel it shares with the user.
 // Gateways don't mirror it by default.
@@ -631,13 +677,16 @@ const (
 type ChatEventType string
 
 const (
-	ChatEventTypeJoin                 ChatEventType = "join"
-	ChatEventTypeLeave                ChatEventType = "leave"
-	ChatEventTypeMessage              ChatEventType = "message"
-	ChatEventTypeMinecraftAdvancement ChatEventType = "minecraft:advancement"
-	ChatEventTypeMinecraftDeath       ChatEventType = "minecraft:death"
-	ChatEventTypeNick                 ChatEventType = "nick"
-	ChatEventTypeTopic                ChatEventType = "topic"
+	ChatEventTypeJoin                    ChatEventType = "join"
+	ChatEventTypeLeave                   ChatEventType = "leave"
+	ChatEventTypeMessage                 ChatEventType = "message"
+	ChatEventTypeMinecraftAdvancement    ChatEventType = "minecraft:advancement"
+	ChatEventTypeMinecraftDeath          ChatEventType = "minecraft:death"
+	ChatEventTypeMinecraftServerStarted  ChatEventType = "minecraft:server:started"
+	ChatEventTypeMinecraftServerStopped  ChatEventType = "minecraft:server:stopped"
+	ChatEventTypeMinecraftServerStopping ChatEventType = "minecraft:server:stopping"
+	ChatEventTypeNick                    ChatEventType = "nick"
+	ChatEventTypeTopic                   ChatEventType = "topic"
 )
 
 // Where an event came from: a chat platform, or a service that isn't one. Adding a platform
@@ -730,6 +779,14 @@ type MinecraftDeathType string
 
 const (
 	TypeMinecraftDeath MinecraftDeathType = "minecraft:death"
+)
+
+type MinecraftServerType string
+
+const (
+	TypeMinecraftServerStarted  MinecraftServerType = "minecraft:server:started"
+	TypeMinecraftServerStopped  MinecraftServerType = "minecraft:server:stopped"
+	TypeMinecraftServerStopping MinecraftServerType = "minecraft:server:stopping"
 )
 
 type NickType string
