@@ -32,7 +32,7 @@ Every event has `version`, `type`, `timestamp` and `server`. There are two arche
 
 Core types, which more than one platform emits, aren't namespaced. Types that one platform or service owns are namespaced by it.
 
-**Edits, deletes and reactions** name their `target` by the platform's message ID, and by the stream entry the relay emitted for it when the relay still knows it ([`defs.json`](schemas/defs.json)'s `message_target`). Only messages users sent are targets: deleting a relay's copy of a message on one platform affects only that platform. They're control events, so they never need `content`, and gateways' `mirror` doesn't list them: a relay acts on one whenever it has a copy of the target.
+**Edits, deletes and reactions** name their `target` by the platform's message ID, and by its stream entry when the relay still knows it ([`defs.json`](schemas/defs.json)'s `message_target`). Edits and deletes are only about messages users sent: deleting a relay's copy of a message on one platform affects only that platform. A reaction can be to a relay's copy, and its `entry_id` is then the entry of the message copied, so the reaction reaches the original and every other copy. They're control events, so they never need `content`, and gateways' `mirror` doesn't list them: a relay acts on one whenever it has a copy of the target.
 
 **Validate against [`schemas/event.json`](schemas/event.json).** It picks the schema for the event's `type`, then applies the rules for its platform:
 

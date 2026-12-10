@@ -3,6 +3,6 @@
 module Blolol
   module ChatEvents
     # The gem's version, which is separate from the schema version (SCHEMA_VERSION).
-    VERSION = '1.5.0'
+    VERSION = '1.5.1'
   end
 end

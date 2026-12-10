@@ -301,12 +301,15 @@ type GatewayReference struct {
 	ID string `json:"id"`
 }
 
-// The message an edit, delete or reaction is about: a message a user sent on the platform
-// the event came from.
+// The message an edit, delete or reaction is about, on the platform the event came from.
+// Edits and deletes are about a message a user sent there. A reaction can also be to a
+// relay's copy of another platform's message, and its entry_id is then that message's entry.
 type MessageTarget struct {
-	// The stream entry the relay emitted for the message, when it still knows it (for 7 days,
-	// as long as the stream keeps entries). Relays find their copies of the message by it.
-	// Without it, consumers can only match message_id, such as against the chat log archive.
+	// The stream entry for the message, when the relay's message ID map still has it (for 7
+	// days, as long as the stream keeps entries): the entry the relay emitted for it or, for a
+	// reaction to a copy, the entry it posted the copy of. Relays find their own copy of the
+	// message, or the original, by it. Without it, consumers can only match message_id, such as
+	// against the chat log archive.
 	EntryID *string `json:"entry_id,omitempty"`
 	// The platform's ID for the message, such as a Discord message ID or an IRC msgid.
 	MessageID string `json:"message_id"`
