@@ -33,12 +33,12 @@
       }
     },
     "as_reply": {
-      "description": "True when the sender meant this message as a reply to the event in in_reply_to, such as Wheaties.reply: relays post it as a native reply on Discord, or with a \"nick: \" prefix on IRC. Absent when in_reply_to only traces what triggered the message, such as Wheaties.say.",
+      "description": "True when the sender meant this message as a reply to the event in in_reply_to, such as Wheaties.reply: relays post it as a native reply where they can (on Discord, or with a +reply tag on IRC), and with a \"nick: \" prefix on IRC. Absent when in_reply_to only traces what triggered the message, such as Wheaties.say.",
       "const": true
     },
     "reply": {
       "title": "Reply",
-      "description": "The message this one replies to on the same platform, such as a Discord message reference or an IRC +draft/reply tag.",
+      "description": "The message this one replies to, such as a Discord message reference or an IRC +reply tag. message_id is the platform's own ID for it; entry_id, when the relay knows it, is its stream entry, so relays on other platforms can reply to their copy of it.",
       "type": "object",
       "required": ["message_id"],
       "properties": {
@@ -46,6 +46,10 @@
           "description": "The platform's ID for the message being replied to.",
           "type": "string",
           "minLength": 1
+        },
+        "entry_id": {
+          "description": "The stream entry for the message being replied to: the entry the relay emitted for it, or the one it posted a copy of. Set when the relay's message ID map still has it.",
+          "$ref": "../defs.json#/$defs/stream_entry_id"
         },
         "user": {
           "description": "Who sent the message being replied to, when the platform says.",

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "type": "delete",
+  "timestamp": "2026-12-10T21:05:30Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "host": "6s2pmcv4a9ria.blolol.com",
+    "user": "~doolan",
+    "realname": "Jack Doolan",
+    "authname": "doolan"
+  },
+  "target": {
+    "message_id": "cv4bnfz8yq3r6gkpd2mxe7wiha",
+    "entry_id": "1796936652117-0"
+  },
+  "reason": "wrong channel"
+}

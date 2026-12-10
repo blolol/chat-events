@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reaction",
+  "description": "A user added or removed a reaction to a message. Relays react to their copies of it, where their platform allows, finding them by target.entry_id.",
+  "type": "object",
+  "allOf": [{ "$ref": "../control-event.json" }],
+  "required": ["channel", "user", "target", "reaction"],
+  "properties": {
+    "type": { "const": "reaction" },
+    "channel": { "$ref": "../channel.json" },
+    "gateway": { "$ref": "../gateway.json" },
+    "user": {
+      "description": "Who reacted.",
+      "$ref": "../user.json"
+    },
+    "target": { "$ref": "../defs.json#/$defs/message_target" },
+    "reaction": {
+      "title": "Reaction",
+      "type": "object",
+      "required": ["emoji", "action"],
+      "properties": {
+        "emoji": {
+          "description": "The emoji: a Unicode emoji, or a custom emoji's name, such as one of a Discord server's own.",
+          "type": "string",
+          "minLength": 1
+        },
+        "custom_id": {
+          "description": "A custom emoji's ID on its platform, such as a Discord emoji ID. Other platforms show its name.",
+          "type": "string",
+          "minLength": 1
+        },
+        "action": { "title": "Reaction action", "enum": ["add", "remove"] }
+      }
+    }
+  }
+}

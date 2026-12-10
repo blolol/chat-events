@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "type": "delete",
+  "timestamp": "2026-11-18T02:17:03Z",
+  "server": {
+    "platform": "discord",
+    "name": "Blolol",
+    "id": "435872362899177472"
+  },
+  "channel": {
+    "name": "perkele",
+    "type": "channel",
+    "id": "435872362899177475"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "target": {
+    "message_id": "1297853410077556818"
+  }
+}

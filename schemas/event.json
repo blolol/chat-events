@@ -7,7 +7,7 @@
   "properties": {
     "type": {
       "enum": [
-        "message", "join", "leave", "nick", "topic",
+        "message", "join", "leave", "nick", "topic", "edit", "delete", "reaction",
         "minecraft:advancement", "minecraft:death",
         "minecraft:server:started", "minecraft:server:stopping", "minecraft:server:stopped",
         "wheaties:invocation", "bridge:gateways:update"
@@ -20,6 +20,9 @@
     { "if": { "$ref": "#/$defs/type/leave" }, "then": { "$ref": "events/leave.json" } },
     { "if": { "$ref": "#/$defs/type/nick" }, "then": { "$ref": "events/nick.json" } },
     { "if": { "$ref": "#/$defs/type/topic" }, "then": { "$ref": "events/topic.json" } },
+    { "if": { "$ref": "#/$defs/type/edit" }, "then": { "$ref": "events/edit.json" } },
+    { "if": { "$ref": "#/$defs/type/delete" }, "then": { "$ref": "events/delete.json" } },
+    { "if": { "$ref": "#/$defs/type/reaction" }, "then": { "$ref": "events/reaction.json" } },
     {
       "description": "Only minecraft emits this type.",
       "if": { "$ref": "#/$defs/type/minecraft_advancement" },
@@ -68,6 +71,9 @@
       "leave": { "required": ["type"], "properties": { "type": { "const": "leave" } } },
       "nick": { "required": ["type"], "properties": { "type": { "const": "nick" } } },
       "topic": { "required": ["type"], "properties": { "type": { "const": "topic" } } },
+      "edit": { "required": ["type"], "properties": { "type": { "const": "edit" } } },
+      "delete": { "required": ["type"], "properties": { "type": { "const": "delete" } } },
+      "reaction": { "required": ["type"], "properties": { "type": { "const": "reaction" } } },
       "minecraft_advancement": {
         "required": ["type"],
         "properties": { "type": { "const": "minecraft:advancement" } }

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "type": "edit",
+  "timestamp": "2026-11-18T02:16:40Z",
+  "server": {
+    "platform": "discord",
+    "name": "Blolol",
+    "id": "435872362899177472"
+  },
+  "channel": {
+    "name": "perkele",
+    "type": "channel",
+    "id": "435872362899177475"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "id": "435879072980140043"
+  },
+  "target": {
+    "message_id": "1308001942113566771",
+    "entry_id": "1794958800001-0"
+  },
+  "edited": {
+    "content": "this one? the green one https://cdn.discordapp.com/attachments/435872362899177475/1308001941555724350/oven.jpg",
+    "formatted": [
+      {
+        "text": "this one? the "
+      },
+      {
+        "text": "green",
+        "bold": true
+      },
+      {
+        "text": " one https://cdn.discordapp.com/attachments/435872362899177475/1308001941555724350/oven.jpg"
+      }
+    ],
+    "attachments": [
+      {
+        "url": "https://cdn.discordapp.com/attachments/435872362899177475/1308001941555724350/oven.jpg",
+        "filename": "oven.jpg",
+        "content_type": "image/jpeg",
+        "size": 284113
+      }
+    ]
+  }
+}

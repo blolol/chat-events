@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "delete",
+  "description": "A message was deleted. Relays delete their copies of it, where their platform allows, finding them by target.entry_id. The chat log archive deletes it too.",
+  "type": "object",
+  "allOf": [{ "$ref": "../control-event.json" }],
+  "required": ["channel", "target"],
+  "properties": {
+    "type": { "const": "delete" },
+    "channel": { "$ref": "../channel.json" },
+    "gateway": { "$ref": "../gateway.json" },
+    "user": {
+      "description": "Who deleted the message, when the platform says, such as whoever sent an IRC REDACT. Discord doesn't say.",
+      "$ref": "../user.json"
+    },
+    "target": { "$ref": "../defs.json#/$defs/message_target" },
+    "reason": {
+      "description": "Why it was deleted, when the platform says, such as REDACT's reason.",
+      "type": "string"
+    }
+  }
+}

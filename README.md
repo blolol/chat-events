@@ -16,11 +16,14 @@ Every event has `version`, `type`, `timestamp` and `server`. There are two arche
 
 | Type | Kind | Schema |
 | --- | --- | --- |
-| `message` | chat | [`events/message.json`](schemas/events/message.json): attachments, replies, `as_reply` for messages meant as replies to `in_reply_to`, and the platform's message ID |
+| `message` | chat | [`events/message.json`](schemas/events/message.json): attachments, replies (with the replied-to message's stream entry, when the relay knows it), `as_reply` for messages meant as replies to `in_reply_to`, and the platform's message ID |
 | `join` | chat | [`events/join.json`](schemas/events/join.json) |
 | `leave` | chat | [`events/leave.json`](schemas/events/leave.json): IRC parts, quits and kicks, and their equivalents on other platforms, with a `reason` |
 | `nick` | chat | [`events/nick.json`](schemas/events/nick.json): `user.name` is the new nick, `nick.previous` the old one |
 | `topic` | chat | [`events/topic.json`](schemas/events/topic.json) |
+| `edit` | control | [`events/edit.json`](schemas/events/edit.json): a user edited a message. The new text is in `edited`, not `content`, so it's never posted as text. Relays edit their copies of the `target`, and the chat log archive shows the newest text |
+| `delete` | control | [`events/delete.json`](schemas/events/delete.json): a message was deleted. Relays delete their copies of the `target`, and the chat log archive deletes it |
+| `reaction` | control | [`events/reaction.json`](schemas/events/reaction.json): a user added or removed a reaction. Relays react to their copies of the `target` |
 | `minecraft:advancement` | chat | [`events/minecraft-advancement.json`](schemas/events/minecraft-advancement.json) |
 | `minecraft:death` | chat | [`events/minecraft-death.json`](schemas/events/minecraft-death.json): the game's death message, and the killer when it was a player |
 | `minecraft:server:started`, `minecraft:server:stopping`, `minecraft:server:stopped` | chat | [`events/minecraft-server.json`](schemas/events/minecraft-server.json): a Minecraft server's lifecycle. The server caused them, so `user` is named, such as `Minecraft`, without a `uuid`. A server only sends the stopping and stopped events when it shuts down cleanly |
@@ -28,6 +31,8 @@ Every event has `version`, `type`, `timestamp` and `server`. There are two arche
 | `bridge:gateways:update` | control | [`events/bridge-gateways-update.json`](schemas/events/bridge-gateways-update.json): a new chat gateway config snapshot ([`gateways.json`](schemas/gateways.json)): each gateway's channels, whether it's `archive`d, and the chat event types it `mirror`s |
 
 Core types, which more than one platform emits, aren't namespaced. Types that one platform or service owns are namespaced by it.
+
+**Edits, deletes and reactions** name their `target` by the platform's message ID, and by the stream entry the relay emitted for it when the relay still knows it ([`defs.json`](schemas/defs.json)'s `message_target`). Only messages users sent are targets: deleting a relay's copy of a message on one platform affects only that platform. They're control events, so they never need `content`, and gateways' `mirror` doesn't list them: a relay acts on one whenever it has a copy of the target.
 
 **Validate against [`schemas/event.json`](schemas/event.json).** It picks the schema for the event's `type`, then applies the rules for its platform:
 

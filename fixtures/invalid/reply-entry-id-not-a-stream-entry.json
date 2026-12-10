@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "type": "message",
+  "timestamp": "2026-12-10T21:04:12Z",
+  "server": {
+    "platform": "irc",
+    "name": "irc.blolol.com"
+  },
+  "channel": {
+    "name": "#perkele",
+    "type": "channel"
+  },
+  "gateway": {
+    "id": "perkele"
+  },
+  "user": {
+    "name": "Doolan",
+    "host": "6s2pmcv4a9ria.blolol.com",
+    "user": "~doolan",
+    "realname": "Jack Doolan",
+    "authname": "doolan"
+  },
+  "message_id": "cv4bnfz8yq3r6gkpd2mxe7wiha",
+  "content": "which one?",
+  "reply": {
+    "message_id": "6y7y3drbq83dturdv3vvz7svpw",
+    "entry_id": "6y7y3drbq83dturdv3vvz7svpw",
+    "user": {
+      "name": "timfromnz/Discord"
+    }
+  }
+}

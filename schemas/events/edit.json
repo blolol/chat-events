@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "edit",
+  "description": "A user edited a message they sent. Relays edit their copies of it, where their platform allows, finding them by target.entry_id. It's a control event, with the new text in edited rather than content, so a relay that doesn't know it never posts it. The chat log archive keeps it, and shows the message's newest text.",
+  "type": "object",
+  "allOf": [{ "$ref": "../control-event.json" }],
+  "required": ["channel", "user", "target", "edited"],
+  "properties": {
+    "type": { "const": "edit" },
+    "channel": { "$ref": "../channel.json" },
+    "gateway": { "$ref": "../gateway.json" },
+    "user": {
+      "description": "Who edited the message, which is who sent it.",
+      "$ref": "../user.json"
+    },
+    "target": { "$ref": "../defs.json#/$defs/message_target" },
+    "edited": {
+      "title": "Edited message",
+      "description": "The message as it is now.",
+      "type": "object",
+      "required": ["content"],
+      "properties": {
+        "content": {
+          "description": "The new plain text, as in a message's content.",
+          "type": "string",
+          "minLength": 1
+        },
+        "formatted": { "$ref": "../formatted.json" },
+        "attachments": { "$ref": "message.json#/properties/attachments" }
+      }
+    }
+  }
+}

@@ -29,6 +29,23 @@
       "type": "string",
       "pattern": "^[0-9]+-[0-9]+$"
     },
+    "message_target": {
+      "title": "Message target",
+      "description": "The message an edit, delete or reaction is about: a message a user sent on the platform the event came from.",
+      "type": "object",
+      "required": ["message_id"],
+      "properties": {
+        "message_id": {
+          "description": "The platform's ID for the message, such as a Discord message ID or an IRC msgid.",
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_id": {
+          "description": "The stream entry the relay emitted for the message, when it still knows it (for 7 days, as long as the stream keeps entries). Relays find their copies of the message by it. Without it, consumers can only match message_id, such as against the chat log archive.",
+          "$ref": "#/$defs/stream_entry_id"
+        }
+      }
+    },
     "chat_event_type": {
       "title": "Chat event type",
       "description": "An event type that relays post to chat, as opposed to a control event type. Adding one doesn't change the schema version.",
